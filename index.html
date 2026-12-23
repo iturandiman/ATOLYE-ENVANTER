@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0D0C">
+<meta name="robots" content="noindex">
+<title>Atölye Envanteri · İTÜ Randıman</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <img src="assets/logo-beyaz.svg" alt="İTÜ Randıman" width="82" height="47">
+  <h1>Atölye Envanteri</h1>
+  <a id="tablo" class="dugme sade" target="_blank" rel="noopener" hidden>Excel</a>
+</header>
+
+<main>
+  <form id="kapi" class="kapi" hidden>
+    <h2>Site kodu</h2>
+    <p>Kodu ekipten al ya da Drive'daki envanter tablosunun Ayarlar sekmesine bak. Bu cihazda bir kez yazman yeter.</p>
+    <label>Kod<input id="kod" name="kod" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <p class="hata" role="alert" hidden></p>
+    <button class="dugme ana">Aç</button>
+  </form>
+
+  <section id="ekran" hidden>
+    <div class="arac">
+      <input id="ara" type="search" placeholder="Eşya ara" aria-label="Eşya ara">
+      <select id="turSuz" aria-label="Tür"></select>
+      <button id="ekle" class="dugme ana" type="button">+ Eşya ekle</button>
+    </div>
+    <p id="ozet" class="ozet" role="status"></p>
+    <div id="liste" class="liste"></div>
+  </section>
+</main>
+
+<dialog id="form" aria-labelledby="formBaslik">
+  <form method="dialog" novalidate>
+    <div class="pbas"><h2 id="formBaslik"></h2><button type="button" class="kapat" aria-label="Kapat">×</button></div>
+    <div class="pgovde">
+      <div class="foto">
+        <button type="button" id="fotoSec" class="fotoSec"><img alt="" hidden><span>Fotoğraf ekle</span></button>
+        <button type="button" id="fotoKaldir" class="dugme sade" hidden>Fotoğrafı kaldır</button>
+        <input id="dosya" type="file" accept="image/*" hidden>
+      </div>
+      <label>Eşya<input id="esya" maxlength="120" placeholder="Örn. Avuç taşlama 125 mm" autocomplete="off"></label>
+      <div class="iki">
+        <label>Tür<select id="tur"></select></label>
+        <div class="alan"><label for="adet">Adet</label>
+          <div class="sayac"><button type="button" data-adim="-1" aria-label="Azalt">−</button><input id="adet" inputmode="numeric" maxlength="7"><button type="button" data-adim="1" aria-label="Artır">+</button></div>
+        </div>
+      </div>
+      <label id="yeniTurAlan" hidden>Yeni türün adı<input id="yeniTur" maxlength="60" autocomplete="off"></label>
+      <label>Açıklama<textarea id="aciklama" maxlength="500" rows="3" placeholder="Marka, ölçü, durumu, nerede durduğu"></textarea></label>
+      <p class="hata" role="alert" hidden></p>
+    </div>
+    <div class="palt"><button type="button" id="sil" class="dugme tehlike" hidden>Sil</button><button class="dugme ana" id="kaydet">Kaydet</button></div>
+  </form>
+</dialog>
+
+<dialog id="buyuk" aria-label="Fotoğraf"><button type="button" class="kapat" aria-label="Kapat">×</button><img alt=""><p role="status"></p></dialog>
+
+<div id="haber" role="status" aria-live="polite"></div>
+<noscript>Bu sayfa için JavaScript gerekiyor.</noscript>
+<script src="ayar.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
