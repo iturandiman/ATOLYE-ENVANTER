@@ -2,28 +2,23 @@
   const $ = (s, k = document) => k.querySelector(s);
   const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/api' : AYAR.API;
   const YENI = '\u0000yeni';
-  const depo = {
-    al(a) { try { return localStorage.getItem('envanter:' + a) || ''; } catch { return ''; } },
-    yaz(a, v) { try { localStorage.setItem('envanter:' + a, v); } catch { /* depo kapalı */ } },
-  };
   const sirala = (l) => l.sort((a, b) => a.esya.localeCompare(b.esya, 'tr', { numeric: true }));
   const sade = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   const el = (ad, sinif, ...ic) => { const e = document.createElement(ad); if (sinif) e.className = sinif; e.append(...ic.filter((x) => x != null)); return e; };
 
-  let kod = '', turler = [], esyalar = [], acik = null, yeniFoto, istek = '', mesgul = false, ilkHal = '';
+  let turler = [], esyalar = [], acik = null, yeniFoto, istek = '', mesgul = false, ilkHal = '';
   const resimler = new Map(); // dosya kimliği → küçük resim
 
   // ---------- sunucu ----------
   async function sor(is, veri = {}) {
     let y;
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...veri, is, kod }) });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...veri, is }) });
       y = await r.json();
     } catch { throw new Error('Bağlantı kurulamadı. İnternetini denetleyip tekrar dene.'); }
     if (y.ok) return y.veri;
     const e = new Error(y.hata);
     e.kod = y.kod;
-    if (y.kod === 'KOD') { depo.yaz('kod', ''); kapiAc(y.hata); }
     throw e;
   }
 
@@ -31,26 +26,10 @@
   function haber(m) { $('#haber').textContent = m; clearTimeout(haberZaman); haberZaman = setTimeout(() => { $('#haber').textContent = ''; }, 4000); }
   const hataYaz = (kok, m) => { const p = $('.hata', kok); p.textContent = m || ''; p.hidden = !m; };
 
-  // ---------- giriş ----------
-  function kapiAc(m) {
-    if ($('#form').open) $('#form').close();
-    $('#ekran').hidden = true; $('#kapi').hidden = false; $('#tablo').hidden = true;
-    hataYaz($('#kapi'), m); $('#kod').value = ''; $('#kod').focus();
-  }
-  $('#kapi').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    kod = $('#kod').value.trim();
-    const d = $('#kapi .ana'); d.disabled = true;
-    hataYaz($('#kapi'), '');
-    try { await yenile(); } catch (err) { hataYaz($('#kapi'), err.message); } finally { d.disabled = false; }
-  });
-
   // ---------- liste ----------
   async function yenile() {
     const v = await sor('liste');
     turler = v.turler; esyalar = sirala(v.esyalar);
-    depo.yaz('kod', kod);
-    $('#kapi').hidden = true; $('#ekran').hidden = false;
     $('#tablo').hidden = !/^https/.test(AYAR.TABLO); $('#tablo').href = AYAR.TABLO;
     ciz();
     resimGetir();
@@ -195,14 +174,9 @@
   };
 
   // ---------- açılış ----------
-  // Paylaşım bağlantısı: .../#kod=XXXX
-  const adres = /[#&]kod=([^&]+)/.exec(location.hash);
-  if (adres) { try { kod = decodeURIComponent(adres[1]); } catch { /* bozuk bağlantı */ } history.replaceState(null, '', location.pathname); } else kod = depo.al('kod');
   async function basla() {
-    if (!kod) { kapiAc(''); return; }
-    $('#ekran').hidden = false; $('#ozet').textContent = 'Liste yükleniyor';
+    $('#ozet').textContent = 'Liste yükleniyor';
     try { await yenile(); } catch (err) {
-      if (err.kod === 'KOD') return;
       const b = el('button', 'dugme', 'Tekrar dene'); b.onclick = basla;
       $('#ozet').textContent = ''; $('#liste').replaceChildren(el('div', 'bos', el('p', '', err.message), b));
     }
@@ -210,7 +184,7 @@
   basla();
   let sonBakis = Date.now();
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible' || !kod || form.open || Date.now() - sonBakis < 60000) return;
+    if (document.visibilityState !== 'visible' || form.open || Date.now() - sonBakis < 60000) return;
     sonBakis = Date.now(); yenile().catch(() => {});
   });
 })();

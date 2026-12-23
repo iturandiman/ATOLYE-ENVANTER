@@ -5,7 +5,7 @@
 - **Site:** https://iturandiman.github.io/ATOLYE-ENVANTER/
 - **Excel (Google E-Tablo) ve fotoğraflar:** takım Drive'ı > Atölye Envanteri
 
-Siteye girmek için kod gerekir. Kod, tablonun `Ayarlar` sekmesinde D2 hücresindedir; oradan değiştirilebilir. Depoya yazılmaz.
+Siteye bağlantıyı bilen herkes girip kayıt ekleyebilir. Tablo ve fotoğraf klasörüne takım Drive'ına erişimi olan herkes erişir.
 
 ## Kullanım
 - **Siteden:** "Eşya ekle", fotoğraf çek ya da seç, kaydet. Karta dokununca düzenlenir ya da silinir.

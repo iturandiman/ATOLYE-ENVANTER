@@ -1,7 +1,6 @@
 /**
  * İTÜ Randıman · Atölye Envanteri sunucusu. Takım hesabındaki bağımsız Apps Script projesidir; tabloyu kimliğiyle açar.
  * Kurulum: kodu yapıştır, `kurulum` fonksiyonunu bir kez çalıştır, web uygulaması olarak dağıt (Ben / Herkes).
- * Site kodu tablonun "Ayarlar" sekmesinde durur; bu depoya yazılmaz.
  */
 const TABLO_ID = '1qwcM3S6W28_X7dXoS_kkNWqrmkQowd5M_TuZo52B79c'; // yalnızca Drive'da yetkisi olan açabilir
 const SEKME = 'Envanter';
@@ -16,6 +15,8 @@ function kurulum() {
   f.hideSheet();
   fotoKlasoru_();
   noVer_(sekme_(SEKME));
+  const eskiKod = sekme_(AYAR_SEKME).getRange(1, 3, 2, 3);
+  if (eskiKod.getValues()[1][0] === 'Site kodu') eskiKod.clear();
 }
 
 function doGet() { return yanit_({ ok: true, ad: 'Atölye Envanteri' }); }
@@ -23,7 +24,6 @@ function doGet() { return yanit_({ ok: true, ad: 'Atölye Envanteri' }); }
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    kodDenetle_(d.kod);
     const isler = { liste: liste_, kucukler: kucukler_, foto: foto_, kaydet: kaydet_, sil: sil_ };
     const is = Object.keys(isler).indexOf(d.is) < 0 ? null : isler[d.is];
     if (!is) throw hata_('Bilinmeyen işlem.');
@@ -221,11 +221,6 @@ function turler_() {
 function turEkle_(tur) {
   const s = sekme_(AYAR_SEKME);
   s.getRange(turler_().length + 2, 1).setValue(guvenli_(tur));
-}
-function kodDenetle_(kod) {
-  const dogru = metin_(sekme_(AYAR_SEKME).getRange('D2').getValue());
-  if (!dogru) throw hata_('Tablonun Ayarlar sekmesinde site kodu boş.');
-  if (metin_(kod).toLowerCase() !== dogru.toLowerCase()) { Utilities.sleep(600); throw hata_('Kod yanlış.', 'KOD'); }
 }
 
 const metin_ = (v) => String(v == null ? '' : v).trim();

@@ -26,8 +26,6 @@ label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
 label :is(input, select, textarea) { font-size: 16px; font-weight: 500; }
 .hata { margin: 0; color: var(--kirmizi); font-weight: 600; }
 
-.kapi { display: grid; gap: 16px; max-width: 420px; margin: 8vh auto 0; }
-.kapi p { margin: 0; }
 .arac { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0; background: var(--bg); }
 .arac input { grid-column: 1 / -1; }
 .ozet { margin: 6px 0 12px; color: var(--kum); font-size: 14px; font-variant-numeric: tabular-nums; }
