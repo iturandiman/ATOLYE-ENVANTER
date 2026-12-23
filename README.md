@@ -17,6 +17,6 @@ Silinen fotoğraf Drive çöp kutusuna gider (30 gün).
 ## Dosyalar
 - `index.html`, `stil.css`, `uygulama.js`: site
 - `ayar.js`: sunucu ve tablo adresi
-- `apps_script.gs`: tabloya bağlı Apps Script sunucusu
+- `apps_script.gs`: Apps Script sunucusu (takım hesabında "Atölye Envanteri Sunucusu" projesi)
 
 Portala bağlı değildir.

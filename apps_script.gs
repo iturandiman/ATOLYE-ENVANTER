@@ -1,8 +1,9 @@
 /**
- * İTÜ Randıman · Atölye Envanteri sunucusu. "Atölye Envanteri" tablosuna bağlı Apps Script projesidir.
+ * İTÜ Randıman · Atölye Envanteri sunucusu. Takım hesabındaki bağımsız Apps Script projesidir; tabloyu kimliğiyle açar.
  * Kurulum: kodu yapıştır, `kurulum` fonksiyonunu bir kez çalıştır, web uygulaması olarak dağıt (Ben / Herkes).
  * Site kodu tablonun "Ayarlar" sekmesinde durur; bu depoya yazılmaz.
  */
+const TABLO_ID = '1qwcM3S6W28_X7dXoS_kkNWqrmkQowd5M_TuZo52B79c'; // yalnızca Drive'da yetkisi olan açabilir
 const SEKME = 'Envanter';
 const FOTO_SEKME = 'Fotolar'; // gizli: No, dosya, küçük resim
 const AYAR_SEKME = 'Ayarlar';
@@ -149,7 +150,7 @@ function fotoSil_(s, satir, no) {
 }
 
 function fotoSekmesi_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = tablo_();
   let f = ss.getSheetByName(FOTO_SEKME);
   if (!f) { f = ss.insertSheet(FOTO_SEKME, ss.getSheets().length); f.appendRow(['No', 'Dosya', 'Küçük resim']); f.hideSheet(); }
   return f;
@@ -169,7 +170,7 @@ function fotoKlasoru_() {
   const ozellik = PropertiesService.getScriptProperties();
   const id = ozellik.getProperty('FOTO_KLASOR_ID');
   if (id) { try { const k = DriveApp.getFolderById(id); if (!k.isTrashed()) return k; } catch (err) { /* silinmiş */ } }
-  const ust = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId()).getParents().next();
+  const ust = DriveApp.getFileById(TABLO_ID).getParents().next();
   const l = ust.getFoldersByName(FOTO_KLASOR);
   const k = l.hasNext() ? l.next() : ust.createFolder(FOTO_KLASOR);
   ozellik.setProperty('FOTO_KLASOR_ID', k.getId());
@@ -178,8 +179,11 @@ function fotoKlasoru_() {
 
 // ---------- tablo ----------
 
+let tablo = null;
+const tablo_ = () => tablo || (tablo = SpreadsheetApp.openById(TABLO_ID));
+
 function sekme_(ad) {
-  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ad);
+  const s = tablo_().getSheetByName(ad);
   if (!s) throw hata_('Tabloda "' + ad + '" sekmesi bulunamadı.');
   return s;
 }
